@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Monthsary Moo :3</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #d7b4f3;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            overflow: hidden;
+        }
+        #message {
+            color: #8d5eb7;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        /* Use Flexbox to align the buttons perfectly */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px; /* Space between the buttons */
+            width: 100%;
+            height: 100px;
+        }
+        button {
+            font-size: 1.5rem;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            /* Removed position: absolute so they sit side-by-side */
+        }
+        #yes-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        #no-btn {
+            background-color: #dc3545;
+            color: white;
+            transition: 0.2s;
+            z-index: 10; /* Ensures the button stays on top when moving */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://media.tenor.com/yFngNl-HhJgAAAAi/togepi-pokemon.gif" id="togepi-gif" alt="a cute picture of togepi" width="200"/>
+        
+        <h1 id="message">
+        Happy Monthsary (˶ᵔ ᵕ ᵔ˶)
+        </h1>
+    </div>
+
+    <div class="btn-container">
+        <button id="yes-btn" onclick="alert('I love You, Mwaah ❤️')">Kiss</button>
+        <button id="no-btn" onmouseover="moveButton()">No Kiss</button>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            
+            // Switch position to fixed so it can roam the entire window easily
+            noBtn.style.position = 'fixed';
+            
+            // Calculate maximum bounds so the button doesn't fly off-screen
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+            
+            // Generate random coordinates within the window
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            
+            // Apply the new coordinates
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        }
+    </script>
+</body>
+</html>
